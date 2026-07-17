@@ -1,0 +1,18 @@
+# PostgreSQL local para desenvolvimento. O schema.sql é aplicado na primeira subida.
+services:
+  postgres:
+    image: postgres:16
+    container_name: busca_grupo_pg
+    environment:
+      POSTGRES_DB: busca_grupo
+      POSTGRES_USER: busca_grupo
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Scripts em /docker-entrypoint-initdb.d rodam só na inicialização do volume.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  pg_data:
